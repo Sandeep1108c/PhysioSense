@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F4F5F7" />
+  <title>PhysioSense — 3D Optical Biomechanics</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Studio Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">PhysioSense</span>
+          <span class="brand-sub">3D Optical Biomechanics</span>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary Views">
+        <button class="nav-link active" id="tabCoach" data-view="coach" type="button">Live Coach</button>
+        <button class="nav-link" id="tabReport" data-view="report" type="button">Session Report</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="imu-pill" id="headerImuPill" title="Hardware IMU tilt lock active">
+          <span class="imu-dot"></span>
+          <span id="headerImuText">IMU Locked · 28°</span>
+        </div>
+        <button class="btn-outline" id="btnMirrorHud" type="button" title="High-contrast Mirror HUD for iQOO Office Kit Screen Mirror">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
+            <line x1="2" y1="20" x2="2.01" y2="20"/>
+          </svg>
+          <span>Mirror HUD</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- VIEW 1: LIVE COACH -->
+    <main id="viewCoach" class="view-panel active">
+      <div class="coach-layout">
+        <!-- Left (64%): Matte Carbon Optical Viewfinder -->
+        <section class="viewfinder-card">
+          <!-- Top Floating Frosted Comparison Bar -->
+          <div class="vf-top-hud">
+            <div class="hud-metric-left">
+              <span class="status-dot crimson"></span>
+              <div>
+                <div class="hud-kicker">Uncalibrated Camera</div>
+                <div class="hud-val crimson" id="valRawAngle">107.6°</div>
+              </div>
+            </div>
+
+            <div class="drift-pill" id="badgeDriftRemoved">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12h20M6 12v4M10 12v2M14 12v2M18 12v4"/>
+              </svg>
+              <span>20.5° Tilt Removed</span>
+            </div>
+
+            <div class="hud-metric-right">
+              <div>
+                <div class="hud-kicker mint">IMU-Rectified True 3D</div>
+                <div class="hud-val mint" id="valRectAngle">93.9°</div>
+              </div>
+              <span class="status-dot mint"></span>
+            </div>
+          </div>
+
+          <!-- Center Optical Viewfinder Stage -->
+          <div class="vf-stage">
+            <!-- Minimalist Leica Viewfinder Brackets -->
+            <div class="vf-brackets" aria-hidden="true">
+              <span class="brk tl"></span>
+              <span class="brk tr"></span>
+              <span class="brk bl"></span>
+              <span class="brk br"></span>
+            </div>
+
+            <video id="webcamVideo" autoplay playsinline muted class="hidden"></video>
+            <canvas id="poseCanvas" width="820" height="520"></canvas>
+
+            <!-- Floating Live Joint Callout & Subtle Controls -->
+            <div class="vf-joint-callout" id="jointCallout">
+              <span id="calloutValue">93.9°</span>
+            </div>
+
+            <div class="vf-meta-strip">
+              <span class="vf-mode-label" id="stageStatusChip">Optical Simulation · 25° Pitch / 12° Roll</span>
+              <div class="vf-micro-controls">
+                <button class="vf-ghost-btn" id="btnPlayPause" type="button" title="Pause / Play">
+                  <svg id="iconPause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                  <svg id="iconPlay" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span id="playPauseLabel">Pause</span>
+                </button>
+                <label class="vf-ghost-toggle">
+                  <input type="checkbox" id="chkShowRaw" checked />
+                  <span>Raw Ghost</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Floating Translucent Dock -->
+          <div class="vf-bottom-dock">
+            <div class="scenario-pills" id="presetPills">
+              <button class="scenario-btn active" data-preset="bottle_lean_25" type="button">Bottle Lean 25°</button>
+              <button class="scenario-btn" data-preset="crooked_shelf_18" type="button">Crooked Shelf 18°</button>
+              <button class="scenario-btn" data-preset="desk_slouch_check" type="button">Desk Posture 24°</button>
+            </div>
+
+            <button class="camera-cta" id="btnStartCamera" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 8-6 4 6 4V8Z"/>
+                <rect width="14" height="12" x="2" y="6" rx="2" ry="2"/>
+              </svg>
+              <span id="cameraBtnLabel">Start Live Camera</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right (36%): Calm Editorial Telemetry Sidebar -->
+        <aside class="telemetry-panel">
+          <!-- Exercise Segmented Control -->
+          <div class="segmented-bar" id="exerciseTabs">
+            <button class="seg-btn active" data-ex="shoulder_abduction" type="button">Shoulder</button>
+            <button class="seg-btn" data-ex="elbow_flexion" type="button">Elbow ROM</button>
+            <button class="seg-btn" data-ex="posture_alignment" type="button">Posture</button>
+          </div>
+
+          <!-- Section 1: Hero Metric & Hairline Symmetry -->
+          <div class="panel-section">
+            <div class="hero-metric-row">
+              <div>
+                <div class="field-label" id="primaryMetricLabel">Arm Elevation</div>
+                <div class="hero-degree" id="kpiRectPrimary">93.9°</div>
+              </div>
+              <div class="hero-status-col">
+                <span class="form-badge ok" id="formStatusChip">Clean Form</span>
+                <span class="reps-counter"><strong id="kpiReps">0</strong> reps</span>
+              </div>
+            </div>
+
+            <div class="symmetry-bars">
+              <div class="sym-row">
+                <div class="sym-labels">
+                  <span id="leftLabel">Left Symmetry</span>
+                  <span class="mono-num" id="valLeft">93.9°</span>
+                </div>
+                <div class="hair-track"><div class="hair-fill" id="barLeft" style="width: 58%"></div></div>
+              </div>
+
+              <div class="sym-row">
+                <div class="sym-labels">
+                  <span id="rightLabel">Right Symmetry</span>
+                  <span class="mono-num" id="valRight">93.9°</span>
+                </div>
+                <div class="hair-track"><div class="hair-fill" id="barRight" style="width: 58%"></div></div>
+              </div>
+
+              <div class="sym-footnote" id="symDiffBadge">Symmetry Diff: 0.0° (Raw Uncalibrated: 20.5°)</div>
+            </div>
+          </div>
+
+          <!-- Section 2: Phone Tilt Horizon Dial -->
+          <div class="panel-section">
+            <div class="section-head">
+              <span class="section-title">Phone Tilt Horizon</span>
+              <button class="link-btn" id="btnSensorRead" type="button">Use Phone IMU</button>
+            </div>
+
+            <div class="horizon-row">
+              <div class="horizon-dial" aria-hidden="true">
+                <svg id="horizonSvg" viewBox="0 0 80 80" width="76" height="76">
+                  <line x1="8" y1="40" x2="72" y2="40" stroke="#0F766E" stroke-width="2" />
+                  <circle cx="40" cy="40" r="6" fill="none" stroke="#0F172A" stroke-width="1.5" />
+                  <line x1="40" y1="12" x2="40" y2="20" stroke="#94A3B8" stroke-width="1" />
+                  <line x1="40" y1="60" x2="40" y2="68" stroke="#94A3B8" stroke-width="1" />
+                </svg>
+              </div>
+
+              <div class="sliders-col">
+                <div class="slider-item">
+                  <div class="slider-labels">
+                    <label for="sliderPitch">Pitch</label>
+                    <span class="mono-num" id="lblPitch">+25°</span>
+                  </div>
+                  <input type="range" id="sliderPitch" min="-35" max="35" step="1" value="25" />
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-labels">
+                    <label for="sliderRoll">Roll</label>
+                    <span class="mono-num" id="lblRoll">+12°</span>
+                  </div>
+                  <input type="range" id="sliderRoll" min="-30" max="30" step="1" value="12" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Eyes-Free Voice Coach -->
+          <div class="panel-section no-border">
+            <div class="section-head">
+              <span class="section-title">Eyes-Free Voice Coach</span>
+              <div class="lang-switch" id="langPills">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <button class="lang-btn" data-lang="hi" type="button">HI</button>
+                <button class="lang-btn" data-lang="te" type="button">TE</button>
+                <button class="lang-btn" data-lang="ta" type="button">TA</button>
+              </div>
+            </div>
+
+            <div class="voice-quote" id="cueTranscript">
+              "Phone tilt detected and auto-corrected. You are ready."
+            </div>
+
+            <div class="voice-footer">
+              <div class="voice-btns">
+                <button class="btn-solid-sm" id="btnTestCue" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                  <span>Speak Cue</span>
+                </button>
+                <button class="btn-outline-sm" id="btnToggleMute" type="button">Mute</button>
+              </div>
+              <span class="voice-tag" id="voiceSourceBadge">ElevenLabs Flash v2.5</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: SESSION REPORT & OFFICE KIT EXPORT -->
+    <main id="viewReport" class="view-panel">
+      <section class="studio-card report-hero">
+        <div>
+          <h1 class="report-title">Session ROM Telemetry &amp; iQOO Office Kit Handoff</h1>
+          <p class="report-sub">Live trajectory comparing uncalibrated tilted camera angles against IMU-rectified 3D biomechanics.</p>
+        </div>
+        <div class="export-actions">
+          <button class="btn-solid" id="btnCopyOriginNotes" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy for Origin Notes</span>
+          </button>
+          <button class="btn-outline" id="btnDownloadCsv" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download ROM CSV</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="report-grid">
+        <section class="studio-card">
+          <div class="section-head">
+            <span class="section-title">Raw Camera Drift vs. IMU-Rectified Trajectory</span>
+            <span class="mono-num" id="reportSampleCount">48 frames</span>
+          </div>
+          <div class="chart-wrap">
+            <svg id="sessionChartSvg" viewBox="0 0 680 230" width="100%" height="230" role="img" aria-label="Session ROM trajectory"></svg>
+          </div>
+          <div class="chart-legend">
+            <span><i class="dot crimson"></i>Uncalibrated Camera Reading</span>
+            <span><i class="dot teal"></i>PhysioSense IMU-Rectified 3D</span>
+          </div>
+        </section>
+
+        <section class="studio-card">
+          <div class="section-head">
+            <span class="section-title">Origin Notes Summary (Super Clipboard)</span>
+            <span class="form-badge ok" id="copyStatusChip">Ready</span>
+          </div>
+          <pre class="markdown-preview" id="originNotesPreview">Generating session summary...</pre>
+        </section>
+      </div>
+
+      <section class="studio-card">
+        <div class="section-head">
+          <span class="section-title">Tier A — Mathematical Tilt Recovery Matrix (Live API Verified)</span>
+          <span class="mono-num">Target Hold: 90.0° · Upright Posture: 0.0°</span>
+        </div>
+        <div class="table-wrap">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Pitch / Roll</th>
+                <th>Uncalibrated Arm</th>
+                <th>IMU-Rectified Arm</th>
+                <th>Symmetry Error Fixed</th>
+                <th>False Slouch Fixed</th>
+                <th>Residual</th>
+              </tr>
+            </thead>
+            <tbody id="tierATableBody">
+              <tr><td colspan="7">Loading matrix...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Full-Screen Mirror HUD (High-Contrast View for iQOO Office Kit Screen Mirror) -->
+  <div id="mirrorOverlay" class="mirror-overlay hidden" role="dialog" aria-label="iQOO Screen Mirror HUD">
+    <div class="mirror-top">
+      <div class="mirror-brand">PhysioSense · iQOO Mirror HUD</div>
+      <div class="mirror-hint">Readable from 1.5m via iQOO Office Kit Screen Mirror</div>
+      <button class="mirror-exit" id="btnExitMirror" type="button">Exit Mirror HUD</button>
+    </div>
+
+    <div class="mirror-center">
+      <div class="mirror-metric-title" id="mirrorExTitle">Shoulder Abduction</div>
+      <div class="mirror-big-angle" id="mirrorBigAngle">93.9°</div>
+      <div class="mirror-compare-pill" id="mirrorComparePill">
+        Uncalibrated Raw: 107.6° · IMU Fixed 20.5° Drift
+      </div>
+      <div class="mirror-stats-row">
+        <div class="mirror-stat"><span>Reps</span><strong id="mirrorReps">0</strong></div>
+        <div class="mirror-stat"><span>Symmetry Diff</span><strong id="mirrorSym">0.0°</strong></div>
+        <div class="mirror-stat"><span>Form</span><strong id="mirrorForm">Clean Form</strong></div>
+      </div>
+      <div class="mirror-cue" id="mirrorCueText">"Phone tilt detected and auto-corrected. You are ready."</div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>PhysioSense — iQOO Builders Cup 2026 Pitch Deck (Team Zero)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    width: 1280px;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #090D12;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    padding: 44px 54px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide.last-slide {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .theme-dark {
+    background: radial-gradient(circle at 82% 18%, #10202C 0%, #090D12 58%);
+    color: #F4F7FA;
+  }
+  .theme-light {
+    background: #F8FAFC;
+    color: #0F172A;
+  }
+  .slide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #10B981;
+  }
+  .theme-light .kicker {
+    color: #047857;
+  }
+  .slide-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #64748B;
+  }
+  h1, h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.025em;
+  }
+  .headline {
+    font-size: 36px;
+    line-height: 1.12;
+    margin-bottom: 8px;
+  }
+  .lead {
+    font-size: 16px;
+    color: #94A3B8;
+    max-width: 920px;
+    margin-bottom: 18px;
+  }
+  .theme-light .lead {
+    color: #475569;
+  }
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    padding-top: 10px;
+    font-size: 12px;
+    color: #64748B;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .card-dark {
+    background: #111822;
+    border: 1px solid #1F2A38;
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .card-light {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .stat-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .emerald { color: #10B981; }
+  .emerald-dark { color: #059669; }
+  .cyan { color: #06B6D4; }
+  .coral { color: #F43F5E; }
+  .amber { color: #F59E0B; }
+
+  .pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.14);
+    color: #6EE7B7;
+  }
+  .theme-light .pill {
+    color: #065F46;
+    background: #D1FAE5;
+    border-color: #6EE7B7;
+  }
+  .frame-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #1F2A38;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.data-table th,
+  table.data-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  table.data-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide theme-dark" style="background: #090D12;">
+  <div class="slide-header" style="border-bottom-color: rgba(31,42,56,0.9);">
+    <span class="pill">iQOO Builders Cup 2026 · HealthTech Track</span>
+    <span class="mono" style="font-size: 13px; color: #94A3B8;">Team Zero · Tutika Sandeep · Athrava Kanojia · Jaydeep Gunji</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; flex: 1;">
+    <div>
+      <div class="kicker" style="margin-bottom: 12px;">Zero-Tripod 3D Rehab &amp; Posture Telemetry</div>
+      <h1 style="font-size: 62px; line-height: 1.02; margin-bottom: 18px;">PhysioSense</h1>
+      <p style="font-size: 20px; line-height: 1.45; color: #CBD5E1; margin-bottom: 24px;">
+        Turns any smartphone leaned against a water bottle into an accurate 3D physiotherapy &amp; posture coach—fixing <strong class="coral">15°–36° phone-tilt skew</strong> via hardware IMU gravity rectification, <strong class="emerald">ElevenLabs</strong> eyes-free cues, and <strong class="cyan">iQOO Office Kit</strong>.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <span class="pill">MediaPipe GPU 3D Pose</span>
+        <span class="pill" style="border-color: rgba(6,182,212,0.5); background: rgba(6,182,212,0.12); color: #67E8F9;">SO(3) IMU Matrix</span>
+        <span class="pill" style="border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); color: #FCD34D;">16/16 Tests Passing</span>
+      </div>
+    </div>
+
+    <div style="height: 485px; border-radius: 16px; overflow: hidden; border: 1px solid #1F2A38; box-shadow: 0 24px 60px rgba(0,0,0,0.65);">
+      <img src="hero_art.jpg" alt="Smartphone leaned on water bottle with glowing biomechanical telemetry mirrored onto laptop" class="frame-img" style="border: none;" />
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>iQOO / vivo Mobile India · Reskilll Round 1 Submission (Dec 15, 2026)</span>
+    <span>01 / 09</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: THE REAL-WORLD GAP -->
+<section class="slide theme-light">
+  <div class="slide-header">
+    <span class="kicker">01 · Clinical Access &amp; Home Physics Reality</span>
+    <span class="slide-num">PhysioSense · Team Zero</span>
+  </div>
+
+  <div>
+    <h2 class="headline">Home rehab collapses because tripods don't exist on study desks.</h2>
+    <p class="lead">Patients cannot stay aligned with a level camera tripod during 10-minute home workouts—so ordinary phone vision trackers misread phone lean as bent joints.</p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom: 18px;">
+    <div class="card-light">
+      <div class="stat-big emerald-dark">0.36–0.60</div>
+      <h3 style="font-size: 17px; margin-bottom: 8px;">Physios per 10,000 People in India</h3>
+      <p style="font-size: 13.5px; color: #475569; line-height: 1.5;">
+        World Physiotherapy country profiles report acute workforce scarcity versus &gt;1.5 per 10,000 regional benchmarks, pushing recovery home unsupervised.
+      </p>
+    </div>
+
+    <div class="card-light">
+      <div class="stat-big" style="color: #E11D48;">50%–70%</div>
+      <h3 style="font-size: 17px; margin-bottom: 8px;">Home Exercise Non-Adherence</h3>
+      <p style="font-size: 13.5px; color: #475569; line-height: 1.5;">
+        Musculoskeletal adherence studies report 50%–70% non-adherence and 20%–40%+ outpatient dropout without real-time form correction or progression tracking.
+      </p>
+    </div>
+
+    <div class="card-light">
+      <div class="stat-big" style="color: #0284C7;">Up to 36°</div>
+      <h3 style="font-size: 17px; margin-bottom: 8px;">Phantom Error From Tilted Phones</h3>
+      <p style="font-size: 13.5px; color: #475569; line-height: 1.5;">
+        When a phone leans 25° back on a water bottle or 18° sideways on a shelf, uncalibrated 2D/raw pose apps misdiagnose upright alignment and symmetry.
+      </p>
+    </div>
+  </div>
+
+  <div class="card-light" style="background: #EFF6FF; border-color: #BFDBFE; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+    <div style="font-size: 14px; color: #1E3A8A;">
+      <strong>Daily Habit Match:</strong> Unlike 8-hour webcam surveillance apps that feel intrusive, users already prop phones upright beside laptops or on desks for brief 10-minute exercise and posture checks.
+    </div>
+    <span class="mono" style="font-size: 12px; color: #1D4ED8; white-space: nowrap; margin-left: 16px;">Verified: World Physiotherapy · Physiopedia HEP</span>
+  </div>
+
+  <div class="slide-footer">
+    <span>Why Standard 2D/Raw Phone Vision Fails at Home</span>
+    <span>02 / 09</span>
+  </div>
+</section>
+
+<!-- SLIDE 3: THE PHYSICS BREAKTHROUGH -->
+<section class="slide theme-dark">
+  <div class="slide-header">
+    <span class="kicker">02 · Anti-Wrapper Deterministic Truth Core</span>
+    <span class="slide-num">SO(3) Vision + IMU Fusion</span>
+  </div>
+
+  <div>
+    <h2 class="headline">Fusing 3D pose landmarks with hardware gravity removes tilt drift mathematically.</h2>
+    <p class="lead">Zero LLMs sit in the angle loop. Every frame multiplies camera-space 3D joints by an exact right-handed IMU gravity-rectification matrix.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; flex: 1; align-items: center;">
+    <div class="card-dark" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+      <svg viewBox="0 0 560 320" width="100%" height="310" aria-label="Vector tilt rectification diagram">
+        <rect x="0" y="0" width="560" height="320" rx="10" fill="#080C11" stroke="#1F2A38"/>
+        <!-- Left half: Uncalibrated -->
+        <text x="24" y="30" fill="#F43F5E" font-family="JetBrains Mono" font-size="13" font-weight="700">WITHOUT IMU (18° CROOKED ROLL)</text>
+        <line x1="145" y1="60" x2="145" y2="275" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <!-- Crooked horizon -->
+        <line x1="40" y1="120" x2="250" y2="188" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>
+        <!-- Symmetric arms relative to world, looking asymmetric in tilted frame -->
+        <line x1="55" y1="154" x2="235" y2="154" stroke="#94A3B8" stroke-width="3"/>
+        <circle cx="145" cy="154" r="6" fill="#F43F5E"/>
+        <text x="42" y="220" fill="#FDA4AF" font-family="JetBrains Mono" font-size="13">Left reads: 108.0°</text>
+        <text x="42" y="242" fill="#FDA4AF" font-family="JetBrains Mono" font-size="13">Right reads: 72.0°</text>
+        <text x="42" y="268" fill="#F43F5E" font-family="Space Grotesk" font-size="15" font-weight="700">36.0° Phantom Asymmetry</text>
+
+        <!-- Divider arrow -->
+        <line x1="280" y1="25" x2="280" y2="295" stroke="#1F2A38" stroke-width="1.5"/>
+
+        <!-- Right half: IMU Rectified -->
+        <text x="304" y="30" fill="#10B981" font-family="JetBrains Mono" font-size="13" font-weight="700">PHYSIOSENSE IMU-RECTIFIED</text>
+        <line x1="420" y1="55" x2="420" y2="280" stroke="#06B6D4" stroke-width="2"/>
+        <line x1="320" y1="154" x2="520" y2="154" stroke="#10B981" stroke-width="4"/>
+        <circle cx="420" cy="154" r="6" fill="#06B6D4"/>
+        <circle cx="320" cy="154" r="5" fill="#10B981"/>
+        <circle cx="520" cy="154" r="5" fill="#10B981"/>
+        <text x="306" y="220" fill="#6EE7B7" font-family="JetBrains Mono" font-size="13">Left world: 90.0°</text>
+        <text x="306" y="242" fill="#6EE7B7" font-family="JetBrains Mono" font-size="13">Right world: 90.0°</text>
+        <text x="306" y="268" fill="#10B981" font-family="Space Grotesk" font-size="15" font-weight="700">0.0° Diff (&lt;0.01° Residual)</text>
+      </svg>
+      <div class="mono" style="font-size: 12px; color: #94A3B8; text-align: center; margin-top: 8px;">
+        g_world = (0, +1, 0) · v_world = R_x(θ_pitch) · R_z(φ_roll) · v_cam · det(R) = +1
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div class="card-dark">
+        <div class="kicker" style="margin-bottom: 6px;">Step 1 · Gravity Decomposition</div>
+        <p style="font-size: 14px; color: #CBD5E1;">Reads hardware <span class="mono cyan">DeviceOrientation</span> / gravity accelerometer to recover exact phone pitch <span class="mono">θ</span> (bottle lean) and sideways roll <span class="mono">φ</span>.</p>
+      </div>
+      <div class="card-dark">
+        <div class="kicker" style="margin-bottom: 6px;">Step 2 · SO(3) World Alignment</div>
+        <p style="font-size: 14px; color: #CBD5E1;">Transforms all 33 <span class="mono emerald">MediaPipe poseWorldLandmarks</span> (meters) from tilted camera space back to true gravity vertical <span class="mono">(0, 1, 0)</span>.</p>
+      </div>
+      <div class="card-dark">
+        <div class="kicker" style="margin-bottom: 6px;">Step 3 · Bilateral &amp; Tempo FSM</div>
+        <p style="font-size: 14px; color: #CBD5E1;">Deterministic state machine counts reps, flags &lt;1.2s rushed pacing, &gt;12° asymmetry, and trunk lean compensation in real time.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>BlazePose 3D Landmark Baseline (Bazarevsky et al., arXiv:2006.10204) + Deterministic Kinematics</span>
+    <span>03 / 09</span>
+  </div>
+</section>
+
+<!-- SLIDE 4: LIVE PRODUCT SHOWCASE -->
+<section class="slide theme-dark">
+  <div class="slide-header">
+    <span class="kicker">03 · Working Prototype Built Today</span>
+    <span class="slide-num">1-Click Tilt Proof · Desktop + Mobile PWA</span>
+  </div>
+
+  <div>
+    <h2 class="headline">10-Second Visual Clarity: Uncalibrated Error vs. IMU-Rectified Lock.</h2>
+    <p class="lead">Any Round 1 or Round 2 judge can test tilted-bottle &amp; crooked-shelf benchmarks in one click, or switch straight to live mobile GPU camera tracking.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1.55fr 0.72fr; gap: 20px; flex: 1; align-items: center; min-height: 0;">
+    <div style="background: #111822; border: 1px solid #1F2A38; border-radius: 14px; padding: 10px; height: 465px; display: flex; flex-direction: column;">
+      <div class="mono" style="font-size: 11px; color: #94A3B8; margin-bottom: 6px;">DESKTOP TELEMETRY STAGE · 25° BOTTLE LEAN + INTERACTIVE PITCH/ROLL SLIDERS</div>
+      <img src="../docs/hero_desktop.png" alt="PhysioSense desktop live coach view" style="width: 100%; height: 420px; object-fit: cover; object-position: top; border-radius: 8px;" />
+    </div>
+
+    <div style="background: #111822; border: 1px solid #1F2A38; border-radius: 14px; padding: 10px; height: 465px; display: flex; flex-direction: column;">
+      <div class="mono" style="font-size: 11px; color: #67E8F9; margin-bottom: 6px;">MOBILE PWA VIEWPORT · ANDROID READY</div>
+      <img src="../docs/hero_mobile.png" alt="PhysioSense mobile responsive layout" style="width: 100%; height: 420px; object-fit: cover; object-position: top; border-radius: 8px;" />
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>3 Exercises Shipped: Shoulder Abduction · Elbow Flexion ROM · Cervical/Trunk Desk Posture</span>
+    <span>04 / 09</span>
+  </div>
+</section>
+
+<!-- SLIDE 5: SYSTEM ARCHITECTURE & ELEVENLABS UTILITY -->
+<section class="slide theme-light">
+  <div class="slide-header">
+    <span class="kicker">04 · Local On-Device Vision + Eyes-Free Audio</span>
+    <span class="slide-num">Why Voice Is Physically Required</span>
+  </div>
+
+  <div>
+    <h2 class="headline">100% local biomechanics, paired with eyes-free coaching so necks stay neutral.</h2>
+    <p class="lead">Staring at tiny captions on a phone screen 1.5 meters away ruins cervical posture mid-rep. Spoken cues solve a physical UX constraint.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;">
+    <div class="card-light">
+      <div class="mono emerald-dark" style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">01 · VISION (GPU)</div>
+      <h3 style="font-size: 16px; margin-bottom: 8px;">MediaPipe 3D Pose</h3>
+      <p style="font-size: 13px; color: #475569;">Extracts 33 metric world landmarks in the browser/device GPU. Video frames stay 100% local—zero cloud streaming.</p>
+    </div>
+    <div class="card-light">
+      <div class="mono" style="color: #0284C7; font-size: 12px; font-weight: 700; margin-bottom: 6px;">02 · SENSOR FUSION</div>
+      <h3 style="font-size: 16px; margin-bottom: 8px;">Hardware IMU Matrix</h3>
+      <p style="font-size: 13px; color: #475569;">Applies real-time <span class="mono">R_x(pitch)·R_z(roll)</span> alignment using live accelerometer gravity vectors.</p>
+    </div>
+    <div class="card-light">
+      <div class="mono" style="color: #D97706; font-size: 12px; font-weight: 700; margin-bottom: 6px;">03 · REP FSM ENGINE</div>
+      <h3 style="font-size: 16px; margin-bottom: 8px;">FastAPI + NumPy</h3>
+      <p style="font-size: 13px; color: #475569;">Detects controlled reps, &lt;1.2s rushed tempo, &gt;12° left/right asymmetry, and trunk compensation lean.</p>
+    </div>
+    <div class="card-light" style="border-color: #10B981; background: #ECFDF5;">
+      <div class="mono emerald-dark" style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">04 · HYBRID VOICE</div>
+      <h3 style="font-size: 16px; margin-bottom: 8px;">ElevenLabs Flash v2.5</h3>
+      <p style="font-size: 13px; color: #065F46;">Speaks brief cues in <strong>EN / HI / TE / TA</strong> (SHA-256 cached locally), with automatic offline device TTS fallback.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="flex: 0;">
+    <div class="card-light">
+      <h3 style="font-size: 15px; margin-bottom: 6px;">Sample Multilingual Eyes-Free Cues</h3>
+      <p style="font-size: 13px; color: #334155;">
+        <strong>EN:</strong> "Lift your right arm a little higher to match sides." &nbsp;|&nbsp;
+        <strong>HI:</strong> "दोनों हाथ बराबर रखने के लिए दायां हाथ थोड़ा ऊपर उठाएं।"
+      </p>
+    </div>
+    <div class="card-light">
+      <h3 style="font-size: 15px; margin-bottom: 6px;">Red-Light Offline Resilience (Grand Finale Safe)</h3>
+      <p style="font-size: 13px; color: #334155;">
+        All joint rectification, rep counting, and device TTS fallback continue operating even with airplane mode or laptop coding locked.
+      </p>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Zero Video Uploads · ElevenLabs Cached MP3 + Native SpeechSynthesis Fallback</span>
+    <span>05 / 09</span>
+  </div>
+</section>
+
+<!-- SLIDE 6: IQOO SPONSOR ALIGNMENT & OFFICE KIT -->
+<section class="slide theme-dark">
+  <div class="slide-header">
+    <span class="kicker">05 · iQOO 16 + OriginOS Office Kit Flow</span>
+    <span class="slide-num">25% Finale Weightage Built Naturally</span>
+  </div>
+
+  <div>
+    <h2 class="headline">Why iQOO Wins: Phone sits 1.5m back; Office Kit puts HUD &amp; logs on PC.</h2>
+    <p class="lead">Uses authentic OriginOS Office Kit workflows without inventing non-existent SDKs: Screen Mirror for big-screen readability, Super Clipboard &amp; EasyShare for notes.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 0.85fr 1.35fr; gap: 22px; flex: 1; align-items: stretch;">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="card-dark">
+        <div class="mono cyan" style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">OFFICE KIT · SCREEN MIRROR</div>
+        <h3 style="font-size: 16px; margin-bottom: 4px;">Big-Number Mirror HUD</h3>
+        <p style="font-size: 13px; color: #94A3B8;">Phone stays leaned on a desk bottle 1.5m away capturing wide skeleton view while mirroring high-contrast giant numbers onto the laptop monitor.</p>
+      </div>
+      <div class="card-dark">
+        <div class="mono emerald" style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">OFFICE KIT · SUPER CLIPBOARD</div>
+        <h3 style="font-size: 16px; margin-bottom: 4px;">1-Tap Origin Notes Summary</h3>
+        <p style="font-size: 13px; color: #94A3B8;">Copies structured peak ROM, mean bilateral symmetry, and tilt removed into OriginOS clipboard ready to paste into clinician notes.</p>
+      </div>
+      <div class="card-dark">
+        <div class="mono amber" style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">OFFICE KIT · FILE EASYSHARE</div>
+        <h3 style="font-size: 16px; margin-bottom: 4px;">Raw vs. Rectified CSV Export</h3>
+        <p style="font-size: 13px; color: #94A3B8;">Exports frame-by-frame trajectory CSV comparing uncalibrated camera readings against IMU-rectified clinical ROM.</p>
+      </div>
+    </div>
+
+    <div style="background: #111822; border: 1px solid #1F2A38; border-radius: 14px; padding: 10px; display: flex; flex-direction: column;">
+      <div class="mono" style="font-size: 11px; color: #94A3B8; margin-bottom: 6px;">SESSION REPORT VIEW · DRIFT TRAJECTORY + ORIGIN NOTES + TIER A MATRIX</div>
+      <img src="../docs/report_view.png" alt="PhysioSense session report and Office Kit exports" style="width: 100%; height: 425px; object-fit: cover; object-position: top; border-radius: 8px;" />
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Converts Gamers &amp; Desk Workers Into Daily iQOO Office Kit Users</span>
+    <span>06 / 09</span>
+  </div>
+</section>
+
+<!-- SLIDE 7: TWO-TIER VALIDATION -->
+<section class="slide theme-light">
+  <div class="slide-header">
+    <span class="kicker">06 · Honest Two-Tier Engineering Validation</span>
+    <span class="slide-num">Verified Tier A Now · Empirical Tier B Scheduled Round 2</span>
+  </div>
+
+  <div>
+    <h2 class="headline">Mathematically verified to &lt;0.01° residual now; hardware protractor audit in Round 2.</h2>
+    <p class="lead">Zero fabricated accuracy claims. Below are live outputs verified by <span class="mono">pytest</span> on synthetic camera projections alongside our Round 2 physical benchmark protocol.</p>
+  </div>
+
+  <div class="card-light" style="margin-bottom: 16px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <strong style="font-size: 15px;">Tier A — Live <span class="mono">/api/validation/tier-a</span> Output (Target Hold: 90.0° Arm / 0.0° Spine)</strong>
+      <span class="pill">16 / 16 pytest Passing</span>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Phone Pitch / Roll</th>
+          <th>Uncalibrated Arm</th>
+          <th>IMU-Rectified Arm</th>
+          <th>Phantom Symmetry Fixed</th>
+          <th>False Slouch Fixed</th>
+          <th>Residual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tripod Level</strong></td>
+          <td class="mono">0° / 0°</td>
+          <td class="mono">90.0°</td>
+          <td class="mono emerald-dark"><strong>90.0°</strong></td>
+          <td class="mono">0.0° → 0.0°</td>
+          <td class="mono">0.0° → 0.0°</td>
+          <td class="mono">0.0000°</td>
+        </tr>
+        <tr>
+          <td><strong>Notebook Lean</strong></td>
+          <td class="mono">15° / 0°</td>
+          <td class="mono coral">97.4°</td>
+          <td class="mono emerald-dark"><strong>90.0°</strong></td>
+          <td class="mono">0.0° → 0.0°</td>
+          <td class="mono">15.0° → 0.0°</td>
+          <td class="mono">0.0000°</td>
+        </tr>
+        <tr>
+          <td><strong>Water Bottle Lean</strong></td>
+          <td class="mono">25° / 12°</td>
+          <td class="mono coral">102.1°</td>
+          <td class="mono emerald-dark"><strong>90.0°</strong></td>
+          <td class="mono">21.2° → 0.0°</td>
+          <td class="mono">27.6° → 0.0°</td>
+          <td class="mono">0.0000°</td>
+        </tr>
+        <tr>
+          <td><strong>Crooked Shelf Tilt</strong></td>
+          <td class="mono">-30° / -18°</td>
+          <td class="mono coral">75.7°</td>
+          <td class="mono emerald-dark"><strong>90.0°</strong></td>
+          <td class="mono">32.1° → 0.0°</td>
+          <td class="mono">34.5° → 0.0°</td>
+          <td class="mono">0.0000°</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-light" style="background: #F1F5F9; border-color: #CBD5E1;">
+    <strong style="font-size: 14px;">Tier B Protocol (Dec 16–20 Round 2 Physical Protractor Stress Test — Design Target):</strong>
+    <span style="font-size: 13.5px; color: #334155;"> Record 3–5 real subjects holding physical protractor benchmarks at 90° and 120° across 0°, 20°, and 30° Android water-bottle tilts to measure real-world MAE (Target &lt;6°, matching documented ~5°–6° manual goniometer inter-rater tolerance).</span>
+  </div>
+
+  <div class="slide-footer">
+    <span>Separate Tier A Logic Proof From Tier B Wild-Hardware Validation</span>
+    <span>07 / 09</span>
+  </div>
+</section>
+
+<!-- SLIDE 8: DIFFERENTIATION VS MARKET -->
+<section class="slide theme-dark">
+  <div class="slide-header">
+    <span class="kicker">07 · Competitive Differentiation &amp; Demand Audit</span>
+    <span class="slide-num">Why PhysioSense Beats Alternatives</span>
+  </div>
+
+  <div>
+    <h2 class="headline">Purpose-built for messy everyday desks—where clinical apps &amp; watches fall short.</h2>
+    <p class="lead">Compares directly against generic 2D workout trackers, enterprise B2B rehab platforms, wrist wearables, and uncalibrated desk monitors.</p>
+  </div>
+
+  <div class="card-dark" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+    <table class="data-table" style="color: #E2E8F0;">
+      <thead>
+        <tr>
+          <th>Solution</th>
+          <th>Tilted-Bottle Auto-Calibration</th>
+          <th>Eyes-Free Regional Voice</th>
+          <th>Bilateral Symmetry Audit</th>
+          <th>iQOO Office Kit Flow</th>
+          <th>Zero Extra Hardware Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background: rgba(16, 185, 129, 0.1);">
+          <td><strong class="emerald">PhysioSense (Ours)</strong></td>
+          <td class="emerald"><strong>Yes · SO(3) IMU Matrix</strong></td>
+          <td class="emerald"><strong>EN / HI / TE / TA + Offline</strong></td>
+          <td class="emerald"><strong>Yes · 3D Rectified</strong></td>
+          <td class="emerald"><strong>Mirror HUD + Notes + CSV</strong></td>
+          <td class="emerald"><strong>₹0 · Any Android Phone</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Generic 2D Fitness Apps</strong></td>
+          <td class="coral">No · Assumes Level Tripod</td>
+          <td>Limited English / Beeps</td>
+          <td class="amber">Distorted by Camera Roll</td>
+          <td class="coral">None</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Smartwatches / Bands</strong></td>
+          <td>N/A · No Joint Angle</td>
+          <td>No Form Correction</td>
+          <td class="coral">Single Wrist Only</td>
+          <td class="coral">None</td>
+          <td class="coral">Requires ₹3k–₹30k Watch</td>
+        </tr>
+        <tr>
+          <td><strong>Enterprise Rehab Portals</strong></td>
+          <td>Fixed Tablet Kit Required</td>
+          <td>Screen Text Prompts</td>
+          <td>Yes</td>
+          <td class="coral">Closed Ecosystem</td>
+          <td class="coral">Insurance / Clinic Gatekept</td>
+        </tr>
+        <tr>
+          <td><strong>Manual Clinic Goniometer</strong></td>
+          <td>Clinician Hand Alignment</td>
+          <td>In-Person Only</td>
+          <td>Sequential (One Side)</td>
+          <td class="coral">Paper Charting</td>
+          <td class="coral">Recurring Visit Travel</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="slide-footer">
+    <span>Clean Focus · 100% Original Codebase (Zero Prior Competition Reuse)</span>
+    <span>08 / 09</span>
+  </div>
+</section>
+
+<!-- SLIDE 9: ROADMAP & TEAM ZERO -->
+<section class="slide theme-dark last-slide">
+  <div class="slide-header">
+    <span class="kicker">08 · Execution Plan Through Bengaluru Finale</span>
+    <span class="slide-num">Round 1 → Round 2 → Dec 26–27</span>
+  </div>
+
+  <div>
+    <h2 class="headline">Engine shipped today. Next: live Android Tier B benchmarks &amp; Office Kit finale.</h2>
+    <p class="lead">Built cleanly as a cross-Android Mobile PWA + FastAPI service so Round 2 requires zero unreleased iQOO 16 hardware.</p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom: 18px;">
+    <div class="card-dark" style="border-color: #10B981;">
+      <div class="mono emerald" style="font-size: 12px; font-weight: 700; margin-bottom: 8px;">STAGE 1 · DEC 15 (SHIPPED)</div>
+      <h3 style="font-size: 18px; margin-bottom: 8px;">Core Math, PWA &amp; Deck</h3>
+      <ul style="font-size: 13.5px; color: #CBD5E1; padding-left: 18px; line-height: 1.6;">
+        <li><span class="mono">SO(3)</span> IMU gravity matrix + Rep FSM</li>
+        <li>Interactive desktop &amp; mobile PWA UI</li>
+        <li>16/16 deterministic <span class="mono">pytest</span> verified</li>
+        <li>Round 1 deck &amp; repo ready</li>
+      </ul>
+    </div>
+
+    <div class="card-dark">
+      <div class="mono cyan" style="font-size: 12px; font-weight: 700; margin-bottom: 8px;">STAGE 2 · DEC 16–20 (ROUND 2)</div>
+      <h3 style="font-size: 18px; margin-bottom: 8px;">Wild Protractor &amp; Live Video</h3>
+      <ul style="font-size: 13.5px; color: #CBD5E1; padding-left: 18px; line-height: 1.6;">
+        <li>Tier B physical protractor MAE test at 0°–30° phone lean</li>
+        <li>Public cloud deploy with zero cold-start latency</li>
+        <li>Live 60–90s human OBS video showing real bottle lean</li>
+      </ul>
+    </div>
+
+    <div class="card-dark">
+      <div class="mono amber" style="font-size: 12px; font-weight: 700; margin-bottom: 8px;">FINALE · DEC 26–27 (BENGALURU)</div>
+      <h3 style="font-size: 18px; margin-bottom: 8px;">iQOO 16 &amp; Office Kit Sprint</h3>
+      <ul style="font-size: 13.5px; color: #CBD5E1; padding-left: 18px; line-height: 1.6;">
+        <li>Tune 60 FPS GPU Pose on Snapdragon flagship NPU</li>
+        <li>Stage demo: lean iQOO 16 on stage mug → live Mirror HUD</li>
+        <li>Red-Light offline Android TTS stress verification</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-dark" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 22px;">
+    <div>
+      <strong style="font-size: 16px;">Team Zero</strong>
+      <span style="color: #94A3B8; font-size: 14px; margin-left: 12px;">Tutika Sandeep · Athrava Kanojia · Jaydeep Gunji</span>
+    </div>
+    <span class="pill">Ready for Round 1 Screening · HealthTech</span>
+  </div>
+
+  <div class="slide-footer">
+    <span>PhysioSense · Zero-Tripod 3D Rehab &amp; Posture Telemetry for iQOO</span>
+    <span>09 / 09</span>
+  </div>
+</section>
+
+</body>
+</html>

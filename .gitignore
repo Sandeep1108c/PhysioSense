@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.audio_cache/
+.venv/
+*.egg-info/
+deck/*.pdf

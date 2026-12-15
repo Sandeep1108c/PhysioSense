@@ -1,0 +1,9 @@
+{
+  "name": "PhysioSense — 3D Optical Biomechanics",
+  "short_name": "PhysioSense",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F5F7",
+  "theme_color": "#F4F5F7",
+  "description": "Zero-tripod smartphone 3D posture and physiotherapy telemetry powered by hardware IMU gravity rectification and eyes-free voice coaching."
+}
